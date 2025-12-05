@@ -1,0 +1,571 @@
+/* Global Styles & Variables (Modern, Vibrant Palette) */
+:root {
+    --primary-blue: #007bff; /* Vibrant Blue */
+    --accent-blue: #00bcd4; /* Cyan/Turquoise for accents */
+    --background-light: #f0f2f5; /* Light grey for subtle depth */
+    --background-dark: #e9eff6; /* Slightly darker grey for container bg */
+    --text-primary: #334155; /* Dark slate for primary text */
+    --text-secondary: #64748b; /* Medium grey for secondary text */
+    --card-background: #ffffff; /* Pure white for cards */
+    --border-light: #cbd5e1; /* Light border */
+    --shadow-subtle: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.15);
+    --gradient-blue: linear-gradient(135deg, #007bff 0%, #00bcd4 100%);
+    --gradient-button: linear-gradient(45deg, #007bff 0%, #00bcd4 100%);
+    --gradient-button-hover: linear-gradient(45deg, #0056b3 0%, #008ba8 100%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* A more modern, clean font */
+    background: var(--background-light);
+    color: var(--text-primary);
+    line-height: 1.6;
+    direction: rtl; /* Right-to-left for Arabic */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.container {
+    background: var(--card-background);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px var(--shadow-medium);
+    padding: 40px;
+    max-width: 1300px;
+    width: 95%;
+    animation: fadeInScale 0.8s ease-out forwards;
+    transform-origin: center center;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 3px 3px 10px var(--shadow-subtle);
+    position: relative;
+    overflow: hidden;
+}
+
+h1::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-blue);
+    border-radius: 2px;
+}
+
+/* Sections General Style */
+.controls-section, .table-section {
+    background-color: var(--background-dark);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: inset 0 2px 8px var(--shadow-subtle);
+    border: 1px solid var(--border-light);
+}
+
+.controls-section {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    padding: 15px 20px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    font-size: 1.15rem;
+    width: 300px; /* Default width for desktop */
+    transition: all 0.3s ease;
+    background-color: var(--card-background);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px var(--shadow-subtle);
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.2);
+}
+
+/* Buttons - Modern & Animated */
+.btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother animation curve */
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 8px var(--shadow-subtle); /* Simpler shadow */
+    position: relative;
+    overflow: hidden;
+    /* Removed isolation: isolate; */
+}
+
+.btn i {
+    font-size: 1.25rem;
+}
+
+/* Removed .btn::before and @keyframes ripple */
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 6px 15px var(--shadow-medium);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px var(--shadow-subtle);
+}
+
+.btn.primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: var(--dark-blue);
+    color: white;
+}
+
+.btn.secondary {
+    background-color: var(--background-light);
+    color: var(--text-primary);
+}
+
+.btn.secondary:hover {
+    background-color: var(--border-light);
+    color: var(--text-primary);
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 10px 40px var(--shadow-subtle);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+table thead {
+    background: var(--gradient-blue);
+    color: white;
+}
+
+table th,
+table td {
+    padding: 20px 25px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-light);
+    transition: background-color 0.3s ease;
+}
+
+table th {
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table tbody tr {
+    transition: all 0.2s ease-in-out;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--background-dark);
+}
+
+table tbody tr:hover {
+    background-color: var(--light-blue);
+    transform: scale(1.008);
+    box-shadow: 0 5px 20px var(--shadow-light);
+}
+
+/* Action Buttons in Table - Modern Icons */
+table .action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+table .action-buttons .btn {
+    padding: 0;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 50%; /* Perfect circles */
+    font-size: 1.2rem;
+    box-shadow: 0 3px 10px var(--shadow-subtle);
+    background: var(--card-background);
+    color: var(--text-secondary);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+table .action-buttons .btn:hover {
+    transform: scale(1.2) rotate(5deg);
+    box-shadow: 0 5px 15px var(--shadow-medium);
+}
+
+table .action-buttons .btn.edit {
+    color: var(--warning-color);
+}
+
+table .action-buttons .btn.edit:hover {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+table .action-buttons .btn.delete {
+    color: var(--danger-color);
+}
+
+table .action-buttons .btn.delete:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Modal Styles - Clean & Modern */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevent scrolling of entire page when modal is open */
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--card-background);
+    border: 1px solid var(--border-light);
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%; 
+    max-width: 600px;
+    max-height: 90vh; /* Set a max height relative to viewport height */
+    overflow-y: auto; /* Enable vertical scrolling for modal content */
+    box-shadow: 0 15px 50px var(--shadow-strong);
+    position: relative;
+    transform: translateY(-80px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease-in-out;
+    color: var(--text-primary);
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.close-button {
+    color: var(--text-secondary);
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
+    z-index: 10; /* Ensure close button is always on top */
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--danger-color);
+    transform: rotate(90deg) scale(1.1);
+}
+
+.modal h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: none;
+}
+
+/* Form section in modal */
+.modal .form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal .form-section label {
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0; /* Gap handled by form-section flex */
+}
+
+.modal .form-section input[type="text"],
+.modal .form-section input[type="number"],
+.modal .form-section input[type="date"],
+.modal .form-section textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background-color: var(--background-light);
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 3px var(--shadow-subtle);
+}
+
+.modal .form-section input:focus,
+.modal .form-section textarea:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    background-color: white;
+}
+
+.modal .buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Mobile-First Responsive Design - Enhanced Card View */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        align-items: flex-start; /* Align to top on small screens */
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px var(--shadow-light);
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 35px;
+    }
+
+    .controls-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px 25px;
+        font-size: 1rem;
+        gap: 10px;
+    }
+
+    .search-input {
+        width: 100%; /* Full width on mobile */
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+
+    /* Table as Cards on Mobile */
+    table {
+        border-spacing: 0 20px; /* More space between cards */
+    }
+
+    thead {
+        display: none; /* Hide table header on mobile */
+    }
+
+    tbody tr {
+        display: block;
+        margin-bottom: 25px;
+        border: 1px solid var(--border-light);
+        border-radius: 15px;
+        box-shadow: 0 8px 30px var(--shadow-subtle);
+        padding: 20px;
+        background-color: var(--card-background);
+        animation: fadeInSlideUp 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInSlideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center; /* Changed from flex-start for better vertical alignment of single-line content */
+        border-bottom: 1px dashed var(--border-light);
+        padding: 12px 0;
+        font-size: 1rem;
+        flex-wrap: wrap; /* Allow content to wrap if needed for other cells */
+    }
+
+    tbody td:last-child {
+        border-bottom: none;
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column; /* Stack label, notes content, and buttons vertically */
+        align-items: flex-start; /* Align everything to the start (right for RTL) */
+        gap: 10px; /* Space between stacked elements */
+    }
+
+    td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+        padding-right: 15px;
+        flex-shrink: 0;
+        min-width: 120px; /* Increased min-width for the label */
+        text-align: right;
+        width: 100%; /* Ensure label takes full width when stacked */
+    }
+
+    .notes-content {
+        flex-grow: 1; /* Allow notes content to take available space */
+        width: 100%; /* Ensure notes take full width for text */
+        text-align: right; /* Align text to the right */
+        word-break: break-word; /* Allow long words to break */
+    }
+
+    table .action-buttons {
+        width: 100%; /* Ensure buttons container takes full width */
+        justify-content: flex-end; /* Push buttons to the right */
+        gap: 12px;
+        flex-shrink: 0;
+        margin-top: 10px; /* Space above buttons */
+    }
+
+    /* Specific data labels for responsive table (updated for 6 columns) */
+    td:nth-of-type(1):before { content: "رقم السيارة:"; }
+    td:nth-of-type(2):before { content: "عداد الزيت:"; }
+    td:nth-of-type(3):before { content: "ميعاد تغييره:"; }
+    td:nth-of-type(4):before { content: "إطارات:"; }
+    td:nth-of-type(5):before { content: "إصلاحات:"; }
+    td:nth-of-type(6):before { content: "ملاحظات:"; }
+
+    /* Adjust notes content within the last td */
+    tbody td:last-child > *:not(.action-buttons) {
+        flex-grow: 1; /* Allow notes content to take available space */
+        width: auto; /* Allow width to be determined by flex-grow */
+        text-align: right;
+        margin-right: 15px; /* Add some margin to separate from buttons */
+    }
+
+    table .action-buttons {
+        justify-content: flex-end; /* Align buttons to the right */
+        gap: 12px;
+        flex-shrink: 0;
+        width: auto; /* Let flexbox determine width */
+        margin-top: 0; /* Remove top margin as it's now row-based */
+    }
+
+    table .action-buttons .btn {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        min-height: 45px;
+        font-size: 1.1rem;
+    }
+
+    .modal-content {
+        padding: 25px;
+        border-radius: 12px;
+        transform: translateY(-50px);
+        max-height: 95vh; /* Adjust max height for mobile */
+        margin-top: 10px; /* Add some top margin to prevent sticking to top */
+        margin-bottom: 10px; /* Add some bottom margin */
+    }
+
+    .modal.show .modal-content {
+        transform: translateY(0);
+    }
+
+    .modal h2 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+
+    .modal .form-section {
+        gap: 15px;
+    }
+
+    .modal .form-section label {
+        font-size: 0.95rem;
+        margin-bottom: 0;
+    }
+
+    .modal .form-section input[type="text"],
+    .modal .form-section input[type="number"],
+    .modal .form-section input[type="date"],
+    .modal .form-section textarea {
+        padding: 12px;
+        font-size: 1rem;
+    }
+    
+    .close-button {
+        font-size: 30px;
+        top: 10px;
+        left: 15px;
+    }
+
+    /* Mobile-First Responsive Design for Modal Form */
+    .modal .buttons {
+        flex-direction: column; /* Stack buttons vertically on mobile */
+        gap: 10px;
+    }
+
+    .modal .buttons .btn {
+        width: 100%; /* Full width for buttons on mobile */
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة صيانة السيارات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>جدول صيانة السيارات</h1>
+
+        <div class="controls-section">
+            <input type="text" id="searchInput" placeholder="بحث برقم السيارة..." class="search-input">
+            <button id="openCarModalBtn" class="btn primary"><i class="fas fa-plus"></i> إضافة سيارة</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+            <button id="importBtn" class="btn primary"><i class="fas fa-file-import"></i> استيراد</button>
+            <button id="exportBtn" class="btn primary"><i class="fas fa-file-export"></i> تصدير</button>
+        </div>
+
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم السيارة</th>
+                        <th>عداد الزيت</th>
+                        <th>ميعاد تغييره</th>
+                        <th>إطارات</th>
+                        <th>إصلاحات</th>
+                        <th>ملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody id="carTableBody">
+                    <!-- Car data will be loaded here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Car Form Modal -->
+    <div id="carFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>إضافة / تعديل سيارة</h2>
+            <div class="form-section">
+                <input type="hidden" id="modalCarId">
+                
+                <label for="modalCarNumber">رقم السيارة:</label>
+                <input type="text" id="modalCarNumber" required>
+                
+                <label for="modalOdometer">عداد الزيت:</label>
+                <input type="number" id="modalOdometer" required>
+                
+                <label for="modalOilChangeDate">ميعاد تغييره:</label>
+                <input type="date" id="modalOilChangeDate">
+                
+                <label for="modalTires">إطارات:</label>
+                <input type="text" id="modalTires">
+                
+                <label for="modalRepairs">إصلاحات:</label>
+                <input type="text" id="modalRepairs">
+                
+                <label for="modalNotesInput">ملاحظات:</label>
+                <textarea id="modalNotesInput" rows="3"></textarea>
+                <div class="buttons">
+                    <button id="modalAddOrUpdateCar" class="btn primary"><i class="fas fa-plus"></i> إضافة سيارة</button>
+                    <button id="modalClearForm" class="btn secondary"><i class="fas fa-eraser"></i> مسح</button>
+                    <button id="modalCloseForm" class="btn secondary"><i class="fas fa-times"></i> إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
